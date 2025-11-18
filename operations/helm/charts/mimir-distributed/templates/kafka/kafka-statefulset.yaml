@@ -12,6 +12,7 @@ metadata:
   namespace: {{ $.Release.Namespace | quote }}
 spec:
   replicas: {{ $replicas }}
+  podManagementPolicy: {{ .podManagementPolicy | default "Parallel" }}
   selector:
     matchLabels:
       {{- include "mimir.selectorLabels" (dict "ctx" $ "component" "kafka") | nindent 6 }}

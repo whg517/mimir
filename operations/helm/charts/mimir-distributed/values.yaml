@@ -3019,6 +3019,8 @@ kafka:
     annotations: {}
     # -- Service labels
     labels: {}
+    # ref: https://kubernetes.io/docs/reference/kubernetes-api/service-resources/service-v1/
+    publishNotReadyAddresses: false
   # -- Kafka persistence configuration
   persistence:
     # If false, use emptyDir
@@ -3050,6 +3052,9 @@ kafka:
   podLabels: {}
   # -- Annotations for Kafka pods
   podAnnotations: {}
+  # -- Management policy for Kafka pods
+  # ref: https://kubernetes.io/docs/tutorials/stateful-application/basic-stateful-set/#pod-management-policy
+  podManagementPolicy: Parallel
   # -- Security context for Kafka pods
   securityContext:
     fsGroup: 1001
